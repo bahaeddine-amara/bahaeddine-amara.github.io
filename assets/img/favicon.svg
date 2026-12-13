@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#15140f"/>
+  <path d="M15 14h-5v36h5M49 14h5v36h-5" fill="none" stroke="#e0492f" stroke-width="4"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#f2eee6">BA</text>
+</svg>

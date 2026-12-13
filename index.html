@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bahaeddine Amara · Data Science and AI Engineer</title>
+<meta name="description" content="Bahaeddine Amara, Data Science and AI engineer. Multi-agent LLM systems, RAG, fine-tuned small models and MLOps agents that know what they’re not allowed to decide. Madridista, Hyrox athlete, chess player. Open to a 6-month internship from early 2027.">
+<meta name="author" content="Bahaeddine Amara">
+<meta name="theme-color" content="#1a1c20">
+<link rel="canonical" href="https://bahaeddine-amara.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bahaeddine-amara.github.io/">
+<meta property="og:title" content="Bahaeddine Amara · Data Science and AI Engineer">
+<meta property="og:description" content="AI that keeps its cool in chaos. Two live demos, nineteen documented failures, one chess puzzle.">
+<meta property="og:image" content="https://bahaeddine-amara.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/me.webp">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  /* Before first paint: language, chaos level, and whether to play the intro. */
+  (function () {
+    var d = document.documentElement, s = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    d.className = "js";
+    var l = new URLSearchParams(location.search).get("lang");
+    if (l !== "fr" && l !== "en") l = s("ba-lang");
+    d.lang = l === "fr" ? "fr" : "en";
+    var c = parseFloat(s("ba-chaos")), rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!(c >= 0 && c <= 100)) c = rm ? 15 : 35;
+    d.style.setProperty("--chaos", (c / 100).toFixed(2));
+    d.setAttribute("data-chaos", Math.round(c));
+    var seen = null; try { seen = sessionStorage.getItem("ba-loaded"); } catch (e) {}
+    if (!seen && c >= 15) d.classList.add("loading");
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Bahaeddine Amara",
+  "jobTitle": "Data Science and AI Engineer",
+  "url": "https://bahaeddine-amara.github.io/",
+  "image": "https://bahaeddine-amara.github.io/assets/img/me.webp",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "ESPRIT" },
+  "knowsLanguage": ["ar", "fr", "en"],
+  "knowsAbout": ["Large language models", "Retrieval-augmented generation", "Multi-agent systems", "MLOps", "Fine-tuning", "Machine learning"],
+  "sameAs": ["https://github.com/bahaeddine-amara", "https://www.linkedin.com/in/bahaeddine-amara-963626280/"]
+}
+</script>
+</head>
+<body data-scene="ink">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- Intro: counts to 100, then the curtain splits. Skippable. -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-row mono"><span>Bahaeddine Amara</span><span data-i18n="ld_season">Season 26/27</span></div>
+  <div class="ld-n" id="ld-n">000</div>
+  <div class="ld-row mono"><span id="ld-w">loading models</span><span data-i18n="ld_skip">click to skip</span></div>
+  <div class="ld-bar"><i id="ld-bar"></i></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><div class="c-ring"><span class="c-label"></span></div><div class="c-dot"></div></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Bahaeddine Amara, back to top" data-i18n-attr="aria-label:brand_aria"><span>[</span>BA<span>]</span></a>
+  <span class="chap mono" id="chap" aria-hidden="true">§00 · kick-off</span>
+  <div class="nav-r">
+    <div class="chaos-ctl">
+      <label for="chaos" class="mono" data-i18n="chaos_lbl">Chaos</label>
+      <input type="range" id="chaos" min="0" max="100" step="1" value="35">
+      <output id="chaos-v" for="chaos" class="mono">35</output>
+    </div>
+    <div class="seg" role="group" aria-label="Language" data-i18n-attr="aria-label:lang_aria">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="nav-cv" id="nav-cv" href="cv/en.html" data-cursor="open">CV</a>
+    <span class="clock mono" id="clock" aria-hidden="true">TUN --:--</span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- §00 HERO ================================================================ -->
+<section class="hero scene" id="top" data-scene="ink" data-chap="kickoff">
+  <canvas class="hero-cv" id="hero-cv" aria-hidden="true" data-cursor="poke"></canvas>
+  <div class="hero-top">
+    <span class="mono" data-i18n="h_season">Portfolio · season 2026/27</span>
+    <span class="status mono"><i></i><span data-i18n="h_status">Open to a 6-month internship · from early 2027</span></span>
+  </div>
+  <h1 class="hero-name" aria-label="Bahaeddine Amara">
+    <span class="hn hn-1" aria-hidden="true" data-prox>BAHAEDDINE</span>
+    <span class="hn hn-2" aria-hidden="true" data-prox>AMARA</span>
+  </h1>
+  <div class="hero-bot">
+    <p class="hero-role" data-i18n="h_role">Data Science &amp; AI Engineer</p>
+    <p class="hero-intro" data-i18n="h_intro">Final-year engineering student at ESPRIT, Tunis. I build AI that keeps its cool in chaos: <em>the model chooses, code checks, a human approves.</em></p>
+    <div class="ctas">
+      <a class="btn btn-volt" href="#work" data-magnetic><span data-i18n="cta_work">See the work</span> <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="cv/en.html" data-cv="view" data-magnetic data-cursor="open"><span data-i18n="cta_cv">My CV</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="stickers" id="stickers" aria-hidden="true">
+    <div class="stk stk-chess" style="--x:24%;--y:13%;--r:12deg" data-depth="1.1"><b>♞&#xFE0E;</b><span>1. e4</span></div>
+    <div class="stk stk-seven" style="--x:56%;--y:11%;--r:-16deg" data-depth="1.6"><b>7</b><span data-i18n="st_idol">the idol</span></div>
+    <div class="stk stk-days" style="--x:83%;--y:46%;--r:-9deg" data-depth="1.2"><b>5–6</b><span data-i18n="st_days">days a week<br>training</span></div>
+    <div class="stk stk-madrid" style="--x:70%;--y:69%;--r:9deg" data-depth="0.9"><span>★ Madridista</span></div>
+    <div class="stk stk-hyrox" style="--x:44%;--y:74%;--r:-5deg" data-depth="1.3"><b>Hyrox</b><span data-i18n="st_hyrox">athlete</span></div>
+    <div class="stk stk-stack d-only" style="--x:6%;--y:58%;--r:4deg" data-depth="0.7"><span>LLM agents · RAG · MLOps</span></div>
+    <span class="drag-hint mono d-only" style="--x:5%;--y:41%" data-i18n="st_drag">↑ drag the stickers</span>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><defs><path id="cue-c" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+      <text><textPath href="#cue-c" textLength="228" lengthAdjust="spacing" data-i18n="cue">scroll down · scroll down ·</textPath></text></svg>
+    <span>↓</span>
+  </div>
+
+  <div class="tapes" aria-hidden="true">
+    <div class="tape tape-a mq" data-speed="1"><div class="mq-track">
+      <span data-i18n="tape_a">6-month internship ✶ from early 2027 ✶ data science ✶ AI engineering ✶ Tunis → Europe ✶&nbsp;</span><span data-i18n="tape_a">6-month internship ✶ from early 2027 ✶ data science ✶ AI engineering ✶ Tunis → Europe ✶&nbsp;</span><span data-i18n="tape_a">6-month internship ✶ from early 2027 ✶ data science ✶ AI engineering ✶ Tunis → Europe ✶&nbsp;</span><span data-i18n="tape_a">6-month internship ✶ from early 2027 ✶ data science ✶ AI engineering ✶ Tunis → Europe ✶&nbsp;</span>
+    </div></div>
+    <div class="tape tape-b mq" data-speed="-1.4"><div class="mq-track">
+      <span data-i18n="tape_b">Chaos outside ✶ rules inside ✶ chaos outside ✶ rules inside ✶&nbsp;</span><span data-i18n="tape_b">Chaos outside ✶ rules inside ✶ chaos outside ✶ rules inside ✶&nbsp;</span><span data-i18n="tape_b">Chaos outside ✶ rules inside ✶ chaos outside ✶ rules inside ✶&nbsp;</span><span data-i18n="tape_b">Chaos outside ✶ rules inside ✶ chaos outside ✶ rules inside ✶&nbsp;</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- §00 AT A GLANCE: the recruiter's ten-second version, no motion needed == -->
+<section class="glance scene" id="glance" data-scene="paper" data-chap="kickoff" aria-labelledby="gl-t">
+  <div class="wrap">
+    <header class="gl-head" data-rv>
+      <p class="kicker mono" data-i18n="gl_k">§00 · At a glance</p>
+      <h2 class="h-big" id="gl-t" data-i18n="gl_t">The short version, <em>for busy people.</em></h2>
+    </header>
+    <dl class="gl-grid" data-rv>
+      <div class="gl-item"><dt class="mono" data-i18n="gl_k1">Who</dt><dd data-i18n="gl_v1">Final-year engineering student in Data Science and AI at ESPRIT, Tunis</dd></div>
+      <div class="gl-item"><dt class="mono" data-i18n="gl_k2">Looking for</dt><dd data-i18n="gl_v2">A 6-month end-of-studies internship, from early 2027</dd></div>
+      <div class="gl-item"><dt class="mono" data-i18n="gl_k3">Where</dt><dd data-i18n="gl_v3">Anywhere in Europe, with a preference for France</dd></div>
+      <div class="gl-item"><dt class="mono" data-i18n="gl_k4">Focus</dt><dd data-i18n="gl_v4">LLM agents, RAG, small-model fine-tuning (QLoRA) and MLOps</dd></div>
+      <div class="gl-item"><dt class="mono" data-i18n="gl_k5">Languages</dt><dd data-i18n="gl_v5">Arabic (native), French C1, English C1</dd></div>
+      <div class="gl-item"><dt class="mono" data-i18n="gl_k6">Certified</dt><dd data-i18n="gl_v6">Four NVIDIA Deep Learning Institute courses, 2026</dd></div>
+    </dl>
+    <ol class="gl-proof" data-rv>
+      <li><a href="#claimshield"><b>ClaimShield AI</b><span data-i18n="gl_p1">Prompt engineer and QA lead. 26/26 decision tests, a fine-tuned 3B model at 80/80 valid JSON.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="#vigil"><b>Vigil</b><span data-i18n="gl_p2">Owner of the Trainer agent. 21/21 right calls where the classic pipeline got 0/21.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="#work"><b>VERMEG</b><span data-i18n="gl_p3">Internship. Built PromptIQ and cut its analysis from over 5 s to under 100 ms.</span><i aria-hidden="true">→</i></a></li>
+    </ol>
+    <div class="gl-actions">
+      <a class="btn btn-ink" href="cv/Bahaeddine_Amara_CV_EN.pdf" download data-i18n-attr="href:gl_pdf" data-magnetic><span data-i18n="gl_b1">Download the CV</span> <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="cv/en.html" data-cv="view" data-magnetic><span data-i18n="gl_b2">Read it online</span> <span aria-hidden="true">→</span></a>
+      <a class="btn js-mail" href="#contact" data-u="bahamaraaaaa" data-d="gmail.com" data-magnetic><span data-i18n="gl_b3">Email me</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/bahaeddine-amara-963626280/" target="_blank" rel="noopener" data-magnetic>LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="gl-note mono" data-i18n="gl_note">Prefer it calm? Slide the chaos dial, top right, down to 0. Everything still works.</p>
+  </div>
+</section>
+
+<!-- §01 MANIFESTO: scattered words assemble into the thesis =============== -->
+<section class="manifesto scene" id="manifesto" data-scene="volt" data-chap="manifesto">
+  <div class="pin">
+    <div class="pin-in">
+      <span class="kicker mono" data-i18n="m_kick">§01 · The manifesto</span>
+      <p class="mf-text" id="mf-text" data-i18n="m_text">I build <em>AI systems</em> that know what they’re <span class="bound">not allowed</span> to decide.</p>
+      <ol class="rules" id="rules">
+        <li><span class="rn mono">01</span><b data-i18n="r1">Code measures</b><small data-i18n="r1s">hashes, dates, arithmetic: facts a model could hallucinate</small></li>
+        <li><span class="rn mono">02</span><b data-i18n="r2">The model chooses</b><small data-i18n="r2s">from a closed menu, inside a bounded range</small></li>
+        <li><span class="rn mono">03</span><b data-i18n="r3">Code verifies</b><small data-i18n="r3s">gates, schemas and tests check every answer</small></li>
+        <li class="r4"><span class="rn mono">04</span><b data-i18n="r4">A human approves</b><small data-i18n="r4s">anything irreversible waits for a person</small></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="band mq" data-speed="0.7" data-follow aria-hidden="true"><div class="mq-track">
+  <span>ClaimShield <i>✶</i> Vigil <i>✶</i> FX-AlphaLab <i>✶</i> PromptIQ <i>✶</i> SmartShop <i>✶</i>&nbsp;</span><span>ClaimShield <i>✶</i> Vigil <i>✶</i> FX-AlphaLab <i>✶</i> PromptIQ <i>✶</i> SmartShop <i>✶</i>&nbsp;</span><span>ClaimShield <i>✶</i> Vigil <i>✶</i> FX-AlphaLab <i>✶</i> PromptIQ <i>✶</i> SmartShop <i>✶</i>&nbsp;</span>
+</div></div>
+
+<!-- §02 SCOREBOARD: split-flap numbers ===================================== -->
+<section class="score scene" id="score" data-scene="ink" data-chap="score">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="kicker mono" data-i18n="s_kick">§02 · The scoreboard</span>
+      <h2 class="h-mega" data-rv="up"><span data-i18n="s_title">Numbers <em>I can source.</em></span></h2>
+    </header>
+    <div class="boards">
+      <article class="board" data-rv="up"><div class="flap" data-flap="80/80" aria-hidden="true"></div><p class="sr-only">80/80</p><p class="b-lbl"><span data-i18n="b1">valid JSON from my fine-tuned model, up from 20/80</span> <button type="button" class="ev" data-src="s_ft"></button></p></article>
+      <article class="board" data-rv="up"><div class="flap" data-flap="21/21" aria-hidden="true"></div><p class="sr-only">21/21</p><p class="b-lbl"><span data-i18n="b2">right calls by my Trainer agent. The classic pipeline: 0/21</span> <button type="button" class="ev" data-src="s_exp"></button></p></article>
+      <article class="board" data-rv="up"><div class="flap" data-flap="76→0" aria-hidden="true"></div><p class="sr-only">76 → 0</p><p class="b-lbl"><span data-i18n="b3">unsafe models shipped: classic pipeline vs Trainer</span> <button type="button" class="ev" data-src="s_exp"></button></p></article>
+      <article class="board" data-rv="up"><div class="flap" data-flap="26/26" aria-hidden="true"></div><p class="sr-only">26/26</p><p class="b-lbl"><span data-i18n="b4">ClaimShield decision tests passing, at zero model calls</span> <button type="button" class="ev" data-src="s_tests"></button></p></article>
+      <article class="board" data-rv="up"><div class="flap" data-flap="<100MS" aria-hidden="true"></div><p class="sr-only" data-i18n="b5_sr">under 100 milliseconds</p><p class="b-lbl"><span data-i18n="b5">PromptIQ analysis, down from 5 s with a local LLM</span> <button type="button" class="ev" data-src="s_vermeg"></button></p></article>
+      <article class="board board-hot" data-rv="up"><div class="flap" data-flap="5-6" aria-hidden="true"></div><p class="sr-only">5–6</p><p class="b-lbl"><span data-i18n="b6">training days a week. No source for this one. Ask me.</span></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- §03 WORK: horizontal track ============================================= -->
+<section class="work scene" id="work" data-scene="ink" data-chap="work">
+  <div class="work-pin">
+    <header class="work-head">
+      <span class="kicker mono" data-i18n="w_kick">§03 · The work</span>
+      <h2 class="h-mega"><span data-i18n="w_title">Six projects. <em>One rule.</em></span></h2>
+      <span class="work-hint mono"><span class="d-only" data-i18n="w_hint">keep scrolling →</span><span class="m-only" data-i18n="w_hint_m">swipe →</span></span>
+    </header>
+    <div class="wtrack-wrap" id="wtrack-wrap">
+      <div class="wtrack" id="wtrack">
+        <article class="card c-red">
+          <div class="card-no" aria-hidden="true">01</div>
+          <div class="card-art art-claim" aria-hidden="true"><i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><b>78<small>/100</small></b><span data-i18n="route_inv">Investigation</span></div>
+          <p class="card-k mono" data-i18n="w1k">ESPRIT · team of 6 · Oct 2026</p>
+          <h3 class="card-t">ClaimShield&nbsp;AI</h3>
+          <p class="card-l" data-i18n="w1">A car-insurance claims system that explains every decision and never accuses a client.</p>
+          <p class="card-role mono" data-i18n="w1r">My role · prompt engineer &amp; QA lead</p>
+          <ul class="tags"><li>n8n</li><li>Qdrant</li><li>Gemini</li><li>Qwen2.5-3B · QLoRA</li><li>Ollama</li></ul>
+          <a class="card-cta" href="#claimshield" data-cursor="play"><span data-i18n="play">Play the demo</span> ↓</a>
+        </article>
+        <article class="card c-volt">
+          <div class="card-no" aria-hidden="true">02</div>
+          <div class="card-art art-vigil" aria-hidden="true"><div class="av-lane"></div><div class="av-lane l2"></div><b data-i18n="act_refuse">Refuse</b></div>
+          <p class="card-k mono" data-i18n="w2k">ESPRIT · team of 6 · 2026</p>
+          <h3 class="card-t">Vigil · Trainer</h3>
+          <p class="card-l" data-i18n="w2">A self-healing MLOps system. My agent decides when a model deserves a retrain, and says no when it doesn’t.</p>
+          <p class="card-role mono" data-i18n="w2r">My role · the Trainer agent</p>
+          <ul class="tags"><li>MLflow</li><li>MCP</li><li>Groq</li><li>Docker</li><li>pytest</li></ul>
+          <a class="card-cta" href="#vigil" data-cursor="play"><span data-i18n="play">Play the demo</span> ↓</a>
+        </article>
+        <article class="card c-violet">
+          <div class="card-no" aria-hidden="true">03</div>
+          <div class="card-art art-fx" aria-hidden="true"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><rect x="0" y="0" width="92" height="120"/><rect x="170" y="0" width="70" height="120"/><polyline points="0,80 20,70 35,78 55,52 70,60 90,40 110,48 128,30 145,44 160,36 178,70 196,64 214,88 232,80 250,60 268,66 300,38"/></svg><b>PSI 3.9</b></div>
+          <p class="card-k mono" data-i18n="w3k">With Value Digital Services · 2026</p>
+          <h3 class="card-t">FX&#8209;AlphaLab</h3>
+          <p class="card-l"><span data-i18n="w3">A multi-agent FX trading lab. My macro agent’s HMM failed on all three pairs. The model wasn’t broken; the data was.</span> <button type="button" class="ev" data-src="s_psi"></button></p>
+          <p class="card-role mono" data-i18n="w3r">My role · the macro-regime agent</p>
+          <ul class="tags"><li>HSMM</li><li>BOCPD</li><li>Mamba</li><li>XGBoost</li><li>ChromaDB</li></ul>
+        </article>
+        <article class="card c-paper">
+          <div class="card-no" aria-hidden="true">04</div>
+          <div class="card-art art-pq" aria-hidden="true"><s>5 s</s><b>&lt;100 ms</b></div>
+          <p class="card-k mono" data-i18n="w4k">VERMEG internship · Jun–Aug 2026</p>
+          <h3 class="card-t">PromptIQ</h3>
+          <p class="card-l" data-i18n="w4">A platform that scores and rewrites LLM prompts. I swapped a 5-second local LLM for DistilBERT + XGBoost: under 100 ms.</p>
+          <p class="card-role mono" data-i18n="w4r">My role · full-stack + the scoring model</p>
+          <ul class="tags"><li>FastAPI</li><li>React</li><li>DistilBERT</li><li>XGBoost</li><li>Chrome MV3</li></ul>
+        </article>
+        <article class="card c-gold">
+          <div class="card-no" aria-hidden="true">05</div>
+          <div class="card-art art-shop" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="card-k mono" data-i18n="w5k">ESPRIT · team project · 2026</p>
+          <h3 class="card-t">SmartShop&nbsp;AI</h3>
+          <p class="card-l" data-i18n="w5">Accessible e-commerce: image descriptions, recommendations, review sentiment and a RAG assistant share one product schema.</p>
+          <p class="card-role mono" data-i18n="w5r">Team project · multimodal AI modules</p>
+          <ul class="tags"><li>BLIP</li><li>ResNet-50</li><li>BERT</li><li>Sentence-BERT</li><li>RAG</li></ul>
+        </article>
+        <article class="card c-ink">
+          <div class="card-no" aria-hidden="true">06</div>
+          <div class="card-art art-tax" aria-hidden="true"><b>200+</b><i></i><i></i><i></i></div>
+          <p class="card-k mono" data-i18n="w6k">Freelance · accounting firm · Aug–Dec 2025</p>
+          <h3 class="card-t" data-i18n="w6t">Tax-filing automation</h3>
+          <p class="card-l" data-i18n="w6">A desktop app that automates recurring tax filings, with a live dashboard over 200+ client files.</p>
+          <p class="card-role mono" data-i18n="w6r">Solo · freelance client</p>
+          <ul class="tags"><li data-i18n="t_desk">Desktop app</li><li data-i18n="t_dash">Dashboard</li><li>Automation</li></ul>
+        </article>
+      </div>
+    </div>
+    <div class="work-bar" aria-hidden="true"><i id="work-bar"></i></div>
+  </div>
+</section>
+
+<!-- §04 CLAIMSHIELD ======================================================== -->
+<section class="case scene" id="claimshield" data-scene="paper" data-chap="claimshield">
+  <div class="wrap">
+    <header class="case-head">
+      <span class="kicker mono" data-i18n="c1_kick">§04 · Case 01 · ClaimShield AI</span>
+      <h2 class="case-title" aria-label="ClaimShield AI"><span data-prox aria-hidden="true">CLAIMSHIELD</span></h2>
+      <p class="case-sub" data-i18n="c1_sub">Four witnesses the client didn’t write.</p>
+      <span class="case-stamp" id="cs-cycle" aria-hidden="true">Investigation</span>
+    </header>
+    <div class="case-grid">
+      <div class="case-copy" data-rv="up">
+        <p class="lead" data-i18n="c1_p1">Insurers read every photo, invoice and policy clause by hand. Six of us built a system that checks a car-insurance claim end to end, explains every decision, and never accuses a client of fraud.</p>
+        <p data-i18n="c1_p2">Four agents check what a client can’t easily fake: the photos, the invoice, the policy, and the map and weather at the time of the accident. Code turns their evidence into a score. The LLM may add at most 40 points, and it can never open an investigation on its own.</p>
+        <p class="mine" data-i18n="c1_me"><b>My part:</b> prompt engineer and QA lead. Eight versioned prompts, a fine-tuned 3B model that reconstructs the accident, and 26 decision tests that cost zero model calls.</p>
+      </div>
+      <div class="ft" data-rv="up">
+        <h3 class="mono"><span data-i18n="ft_t">Fine-tuning Qwen2.5-3B (QLoRA) · base → mine</span> <button type="button" class="ev" data-src="s_ft"></button></h3>
+        <ul class="ft-rows">
+          <li style="--a:.25;--b:1"><span data-i18n="ft1">Valid JSON</span><span class="ft-bar"><i class="a"></i><i class="b"></i></span><span class="ft-v">20 → 80<small>/80</small></span></li>
+          <li style="--a:0;--b:1"><span data-i18n="ft2">Right accident scenario</span><span class="ft-bar"><i class="a"></i><i class="b"></i></span><span class="ft-v">0 → 1.00</span></li>
+          <li style="--a:0;--b:.983"><span data-i18n="ft3">Damaged parts (Jaccard)</span><span class="ft-bar"><i class="a"></i><i class="b"></i></span><span class="ft-v">0 → 0.983</span></li>
+          <li style="--a:0;--b:1"><span data-i18n="ft4">Contradictions caught (recall)</span><span class="ft-bar"><i class="a"></i><i class="b"></i></span><span class="ft-v">0 → 1.00</span></li>
+        </ul>
+        <p class="caveat" data-i18n="ft_cav"><b>Honest caveat:</b> the test stories come from the same generator as the training data. This proves the model learned the format, not real-world accuracy.</p>
+      </div>
+    </div>
+    <div class="demo-head" data-rv="up">
+      <h3 class="h-big"><span data-i18n="d1_t">Route a claim <em>yourself.</em></span></h3>
+      <p data-i18n="d1_p">Load a scenario, flip the evidence, drag the LLM past 40. The model can push; code has the last word. Real weights, real thresholds.</p>
+    </div>
+    <div class="demo" id="claim-sim"></div>
+    <p class="credits mono" data-i18n="c1_team">Team · Walaeddine Ghazouani, Omar Jalled, Maha Ben Mehrez, Fedi Mdaini, Chedi Kthiri and me</p>
+  </div>
+</section>
+
+<!-- §05 VIGIL ============================================================== -->
+<section class="case case-dark scene" id="vigil" data-scene="ink" data-chap="vigil">
+  <div class="wrap">
+    <header class="case-head">
+      <span class="kicker mono" data-i18n="c2_kick">§05 · Case 02 · Vigil, the Trainer agent</span>
+      <h2 class="case-title" aria-label="Vigil"><span data-prox aria-hidden="true">VIGIL</span></h2>
+      <p class="case-sub" data-i18n="c2_sub">The agent that says no.</p>
+      <span class="case-stamp stamp-refuse" aria-hidden="true" data-i18n="act_refuse">Refuse</span>
+    </header>
+    <div class="case-grid">
+      <div class="case-copy" data-rv="up">
+        <p class="lead" data-i18n="c2_p1">Vigil is a six-agent MLOps system that watches a wine-quality model in production. When drift is reported, my Trainer agent decides whether a retrain is worth it, trains in a sandbox, and forwards a model only if it passes a gate written in code.</p>
+        <p data-i18n="c2_p2">The LLM picks the next action from a fixed menu. Code decides what’s safe to ship: MAE, R², the error of every group, label coverage, label sanity.</p>
+      </div>
+      <div class="versus" data-rv="up">
+        <div class="vs-row"><span class="vs-me" data-count="21">21</span><span class="vs-x">/21</span><span class="vs-them">0/21</span><span class="vs-l"><span data-i18n="vs1">right decisions · Trainer vs classic</span> <button type="button" class="ev" data-src="s_exp"></button></span></div>
+        <div class="vs-row"><span class="vs-me" data-count="33">33</span><span class="vs-x"></span><span class="vs-them">87</span><span class="vs-l" data-i18n="vs2">trainings run</span></div>
+        <div class="vs-row"><span class="vs-me" data-count="0" data-from="76">0</span><span class="vs-x"></span><span class="vs-them">76</span><span class="vs-l" data-i18n="vs3">unsafe models shipped</span></div>
+      </div>
+    </div>
+    <div class="demo-head" data-rv="up">
+      <h3 class="h-big"><span data-i18n="d2_t">Ship it <em>or not?</em></span></h3>
+      <p data-i18n="d2_p">Replay the week-4 experiment: my Trainer against a pipeline that retrains every 10 batches and ships everything. Pick scenario F and watch the gate earn its keep.</p>
+    </div>
+    <div class="demo" id="trainer-sim"></div>
+    <p class="credits mono"><span data-i18n="c2_team">Supervised by Islem Maiti · code</span> <a href="https://github.com/KTHIRI-Chedi/Pi-Mlops" target="_blank" rel="noopener">github.com/KTHIRI-Chedi/Pi-Mlops ↗</a></p>
+  </div>
+</section>
+
+<!-- §06 VAR ROOM: the failure ledger ======================================= -->
+<section class="var scene" id="var" data-scene="red" data-chap="var">
+  <div class="wrap">
+    <header class="var-head">
+      <span class="kicker mono" data-i18n="v_kick">§06 · VAR room</span>
+      <h2 class="var-title" aria-label="VAR"><span aria-hidden="true">V</span><span aria-hidden="true">A</span><span aria-hidden="true">R</span></h2>
+      <div class="var-side">
+        <span class="var-check mono" data-i18n="v_check">● Checking…</span>
+        <p class="var-sub" data-i18n="v_sub">Every failure went to review. <b>Every review changed the design.</b></p>
+      </div>
+    </header>
+    <div class="var-screen"><div id="ledger-root"></div></div>
+  </div>
+</section>
+
+<!-- §07 OFF THE CLOCK: particle morph through the passions ================= -->
+<section class="off scene" id="off" data-scene="ink" data-chap="off">
+  <div class="off-pin">
+    <canvas class="off-cv" id="off-cv" aria-hidden="true"></canvas>
+    <header class="off-head">
+      <span class="kicker mono" data-i18n="o_kick">§07 · Off the clock</span>
+      <span class="off-count mono" aria-hidden="true"><b id="off-n">01</b> / 06</span>
+    </header>
+    <ol class="off-steps" id="off-steps">
+      <li class="off-step" data-shape="ball" data-scene="violet"><span class="os-k mono" data-i18n="o1k">01 · Football · Real Madrid</span><h3 class="os-h" data-i18n="o1h">Hala Madrid.</h3><p class="os-p" data-i18n="o1p">Real Madrid taught me that a match isn’t over before the final whistle. Neither is a model in production.</p></li>
+      <li class="off-step" data-shape="seven" data-scene="ink"><span class="os-k mono" data-i18n="o2k">02 · Cristiano Ronaldo</span><h3 class="os-h" data-i18n="o2h">The number 7.</h3><p class="os-p" data-i18n="o2p">My idol, less for the talent than for twenty years of showing up. Discipline outlasts motivation.</p></li>
+      <li class="off-step" data-shape="dumbbell" data-scene="volt"><span class="os-k mono" data-i18n="o3k">03 · Gym</span><h3 class="os-h" data-i18n="o3h">Progressive overload.</h3><p class="os-p" data-i18n="o3p">Gradient descent with plates: small steps, every week, measured.</p></li>
+      <li class="off-step" data-shape="watch" data-scene="gold"><span class="os-k mono" data-i18n="o4k">04 · Hyrox</span><h3 class="os-h" data-i18n="o4h">8 × 1 km. 8 stations.</h3><p class="os-p" data-i18n="o4p">Hyrox punishes going out too fast. So does shipping a model too early.</p></li>
+      <li class="off-step" data-shape="track" data-scene="red"><span class="os-k mono" data-i18n="o5k">05 · Running</span><h3 class="os-h" data-i18n="o5h">Keep the pace.</h3><p class="os-p" data-i18n="o5p">Running is where I think. The watch never lies, which is exactly the kind of metric I trust.</p></li>
+      <li class="off-step" data-shape="knight" data-scene="paper"><span class="os-k mono" data-i18n="o6k">06 · Chess</span><h3 class="os-h" data-i18n="o6h">Three moves ahead.</h3><p class="os-p" data-i18n="o6p">Chess is why I test a line before I play it. A puzzle is waiting just below.</p></li>
+    </ol>
+    <div class="off-bar" aria-hidden="true"><i id="off-bar"></i></div>
+  </div>
+</section>
+
+<section class="train scene" id="train" data-scene="volt" data-chap="off">
+  <div class="wrap train-grid">
+    <div class="week" data-rv="up">
+      <h2 class="h-mega"><span data-i18n="tw_t">5–6 days <em>a week.</em></span></h2>
+      <p class="week-p" data-i18n="tw_p">Gym, Hyrox and running, all year round. Same loop as my models: measure, adjust, repeat.</p>
+      <ol class="days" id="days">
+        <li class="d on"><b data-i18n="d_mon">Mon</b><span data-i18n="d_train">Train</span></li>
+        <li class="d on"><b data-i18n="d_tue">Tue</b><span data-i18n="d_train">Train</span></li>
+        <li class="d on"><b data-i18n="d_wed">Wed</b><span data-i18n="d_train">Train</span></li>
+        <li class="d on"><b data-i18n="d_thu">Thu</b><span data-i18n="d_train">Train</span></li>
+        <li class="d on"><b data-i18n="d_fri">Fri</b><span data-i18n="d_train">Train</span></li>
+        <li class="d half"><b data-i18n="d_sat">Sat</b><span data-i18n="d_most">Most weeks</span></li>
+        <li class="d rest"><b data-i18n="d_sun">Sun</b><span data-i18n="d_rest">Rest</span></li>
+      </ol>
+    </div>
+    <div class="chess" data-rv="up">
+      <h2 class="h-big"><span data-i18n="ch_t">Your <em>move.</em></span></h2>
+      <p class="mono chess-sub" data-i18n="ch_sub">White to play · mate in one</p>
+      <div class="cboard" id="board" role="group" aria-label="Chess puzzle board" data-i18n-attr="aria-label:ch_aria"></div>
+      <div class="chess-foot">
+        <p class="chess-msg" id="chess-msg" aria-live="polite" data-i18n="ch_hint">Click a white piece, then the square to move it to.</p>
+        <button type="button" class="btn btn-sm" id="chess-reset"><span data-i18n="ch_reset">Reset</span> ↺</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §08 SCOUTING REPORT: soft skills with receipts ========================= -->
+<section class="scout scene" id="scout" data-scene="paper" data-chap="scout">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="kicker mono" data-i18n="sc_kick">§08 · Scouting report</span>
+      <h2 class="h-mega" data-rv="up"><span data-i18n="sc_title">Soft skills, <em>with receipts.</em></span></h2>
+    </header>
+    <div class="scout-grid">
+      <div class="pcard-wrap" data-rv="up">
+        <div class="pcard" id="pcard" data-cursor="flip">
+          <div class="pc-in">
+            <div class="pc-face pc-front">
+              <div class="pc-holo" aria-hidden="true"></div>
+              <div class="pc-top"><b>DS·AI</b><span class="mono">ESPRIT ’27</span></div>
+              <img class="pc-img" src="assets/img/me.webp" width="600" height="598" alt="Portrait of Bahaeddine Amara" data-i18n-attr="alt:pc_alt">
+              <div class="pc-name">Bahaeddine <span>Amara</span></div>
+              <dl class="pc-stats mono">
+                <div><dt data-i18n="pc_pos">Position</dt><dd data-i18n="pc_pos_v">Data science · AI eng.</dd></div>
+                <div><dt data-i18n="pc_foot">Strong foot</dt><dd>Python</dd></div>
+                <div><dt data-i18n="pc_rate">Work rate</dt><dd data-i18n="pc_rate_v">High / High</dd></div>
+                <div><dt data-i18n="pc_lang">Languages</dt><dd>AR · FR · EN</dd></div>
+              </dl>
+            </div>
+            <div class="pc-face pc-back">
+              <span class="mono pc-bk" data-i18n="pc_terms">Transfer terms</span>
+              <ul class="pc-terms">
+                <li data-i18n="pc_t1">6-month end-of-studies internship</li>
+                <li data-i18n="pc_t2">From early 2027</li>
+                <li data-i18n="pc_t3">Data science · ML · AI engineering</li>
+                <li data-i18n="pc_t4">Anywhere in Europe · France preferred</li>
+              </ul>
+              <p class="pc-fee mono" data-i18n="pc_fee">Fee: one good problem to solve.</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm pc-flip" id="pc-flip" aria-pressed="false"><span data-i18n="pc_flipb">Flip the card</span> ↻</button>
+      </div>
+      <div class="radar-col" data-rv="up">
+        <svg class="radar" id="radar" viewBox="0 0 420 400" aria-hidden="true"></svg>
+        <ul class="attrs" id="attrs">
+          <li><button type="button" data-a="0" data-v="90" aria-pressed="true"><span data-i18n="at0">Problem solving</span><b>90</b></button></li>
+          <li><button type="button" data-a="1" data-v="92" aria-pressed="false"><span data-i18n="at1">Critical thinking</span><b>92</b></button></li>
+          <li><button type="button" data-a="2" data-v="86" aria-pressed="false"><span data-i18n="at2">Communication</span><b>86</b></button></li>
+          <li><button type="button" data-a="3" data-v="88" aria-pressed="false"><span data-i18n="at3">Teamwork</span><b>88</b></button></li>
+          <li><button type="button" data-a="4" data-v="95" aria-pressed="false"><span data-i18n="at4">Discipline</span><b>95</b></button></li>
+          <li><button type="button" data-a="5" data-v="87" aria-pressed="false"><span data-i18n="at5">Adaptability</span><b>87</b></button></li>
+        </ul>
+        <div class="receipt" aria-live="polite">
+          <span class="mono rc-k" data-i18n="rc_k">Receipt</span>
+          <p data-r="0" data-i18n="rc0">FX-AlphaLab: my HMM “failed” on all three currency pairs. I traced it to a train/test shift in the macro features (PSI 1.0 to 3.9, alert at 0.25) and fixed the data, not the model.</p>
+          <p data-r="1" hidden data-i18n="rc1">I wrote ClaimShield’s honest caveat myself: our test stories came from the same generator as the training data, so a perfect score proves the format, not real-world accuracy.</p>
+          <p data-r="2" hidden data-i18n="rc2">Three working languages: Arabic, French, English. I presented ClaimShield at its final defence, and every decision my systems make comes with a plain-language reason.</p>
+          <p data-r="3" hidden data-i18n="rc3">Two six-person teams. Each time I owned one piece end to end, and plugged it into everyone else’s contract without breaking it.</p>
+          <p data-r="4" hidden data-i18n="rc4">Training 5 to 6 days a week, all year. Same habit at the desk: versioned prompts, tests before changes, no skipped sessions.</p>
+          <p data-r="5" hidden data-i18n="rc5">At VERMEG I dropped the LLM where it wasn’t needed: DistilBERT + XGBoost took the analysis from 5 s to under 100 ms.</p>
+        </div>
+        <p class="mono scout-note" data-i18n="sc_note">Self-scouted. Pick an attribute to see the receipt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §09 KIT BAG: physics pile of tools ===================================== -->
+<section class="kit scene" id="kit" data-scene="volt" data-chap="kit">
+  <div class="wrap">
+    <header class="sec-head kit-head">
+      <div>
+        <span class="kicker mono" data-i18n="k_kick">§09 · The kit bag</span>
+        <h2 class="h-mega" data-rv="up"><span data-i18n="k_title">Tools of <em>the trade.</em></span></h2>
+      </div>
+      <div class="kit-btns">
+        <button type="button" class="btn btn-ink" id="kit-shake" data-magnetic><span data-i18n="k_shake">Shake the bag</span> ⤨</button>
+        <button type="button" class="btn" id="kit-tidy" aria-pressed="false" data-magnetic><span data-i18n="k_tidy">Tidy up</span></button>
+      </div>
+    </header>
+    <div class="bag" id="bag" data-cursor="drag">
+      <ul class="pills" id="pills">
+        <li class="pill g-llm">LLMs</li><li class="pill g-llm">RAG</li><li class="pill g-llm" data-i18n="k_pe">Prompt engineering</li><li class="pill g-llm">QLoRA</li><li class="pill g-llm">Unsloth</li><li class="pill g-llm">PEFT</li><li class="pill g-llm">LangGraph</li><li class="pill g-llm">LangChain</li><li class="pill g-llm">MCP</li><li class="pill g-llm">n8n</li><li class="pill g-llm">Ollama</li><li class="pill g-llm">NVIDIA NIM</li><li class="pill g-llm">Groq</li><li class="pill g-llm">Qdrant</li><li class="pill g-llm">ChromaDB</li><li class="pill g-llm" data-i18n="k_rr">Reranking</li>
+        <li class="pill g-ml">PyTorch</li><li class="pill g-ml">scikit-learn</li><li class="pill g-ml">XGBoost</li><li class="pill g-ml">BERT</li><li class="pill g-ml">DistilBERT</li><li class="pill g-ml">ResNet</li><li class="pill g-ml">EfficientNet</li><li class="pill g-ml">BLIP</li><li class="pill g-ml" data-i18n="k_ts">Time series</li><li class="pill g-ml">HSMM</li><li class="pill g-ml">BOCPD</li><li class="pill g-ml" data-i18n="k_psi">PSI drift</li><li class="pill g-ml">Pandas</li>
+        <li class="pill g-ops">MLflow</li><li class="pill g-ops">Docker</li><li class="pill g-ops">Kubernetes</li><li class="pill g-ops">Jenkins</li><li class="pill g-ops">Git</li><li class="pill g-ops">FastAPI</li><li class="pill g-ops">Flask</li><li class="pill g-ops">Prometheus</li><li class="pill g-ops">Grafana</li><li class="pill g-ops">PostgreSQL</li><li class="pill g-ops">pytest</li><li class="pill g-ops">Linux</li>
+        <li class="pill g-code">Python</li><li class="pill g-code">TypeScript</li><li class="pill g-code">JavaScript</li><li class="pill g-code">React</li><li class="pill g-code">Java</li><li class="pill g-code">C / C++</li><li class="pill g-code">SQL</li>
+      </ul>
+    </div>
+    <div class="kit-foot">
+      <ul class="legend mono">
+        <li><i class="g-llm"></i><span data-i18n="lg1">LLMs &amp; agents</span></li>
+        <li><i class="g-ml"></i><span data-i18n="lg2">ML &amp; data</span></li>
+        <li><i class="g-ops"></i><span data-i18n="lg3">MLOps &amp; engineering</span></li>
+        <li><i class="g-code"></i><span data-i18n="lg4">Languages</span></li>
+      </ul>
+      <div class="creds">
+        <div>
+          <h3 class="mono" data-i18n="cert_h">Certifications · NVIDIA DLI · 2026</h3>
+          <ul><li>Building RAG Agents with LLMs</li><li>Building Transformer-Based NLP Applications</li><li>Applications of AI for Anomaly Detection</li><li>Fundamentals of Deep Learning</li></ul>
+        </div>
+        <div>
+          <h3 class="mono" data-i18n="edu_h">Education</h3>
+          <ul><li><span data-i18n="edu1">ESPRIT · engineering degree, Data Science and AI</span> <small>2022–27</small></li><li><span data-i18n="edu2">Lycée Les Berges du Lac 2 · baccalaureate, mathematics</span> <small>2022</small></li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §10 CONTACT ============================================================ -->
+<section class="contact scene" id="contact" data-scene="red" data-chap="contact">
+  <div class="wrap">
+    <span class="kicker mono" data-i18n="ct_kick">§10 · Your call</span>
+    <h2 class="contact-big" aria-label="Your call." data-i18n-attr="aria-label:ct_big_aria"><span class="cb-1" data-prox aria-hidden="true" data-i18n="ct_big1">YOUR</span><span class="cb-2" data-prox aria-hidden="true" data-i18n="ct_big2">CALL.</span></h2>
+    <p class="contact-line" data-i18n="ct_line">Every irreversible decision goes to a human. <b>Hiring me is one of them.</b></p>
+    <div class="contact-grid">
+      <ul class="links">
+        <li><a class="lk js-mail" href="#contact" data-u="bahamaraaaaa" data-d="gmail.com" data-magnetic data-cursor="open"><span class="mono" data-i18n="ct_mail">Email</span><b class="addr">bahamaraaaaa [at] gmail.com</b><i aria-hidden="true">↗</i></a><button type="button" class="copy mono" id="copy-mail" data-i18n="ct_copy">copy</button></li>
+        <li><a class="lk" href="https://www.linkedin.com/in/bahaeddine-amara-963626280/" target="_blank" rel="noopener" data-magnetic data-cursor="open"><span class="mono">LinkedIn</span><b>in/bahaeddine-amara</b><i aria-hidden="true">↗</i></a></li>
+        <li><a class="lk" href="https://github.com/bahaeddine-amara" target="_blank" rel="noopener" data-magnetic data-cursor="open"><span class="mono">GitHub</span><b>@bahaeddine-amara</b><i aria-hidden="true">↗</i></a></li>
+      </ul>
+      <div class="cvs">
+        <span class="mono" data-i18n="cv_h">The CV · one page</span>
+        <a class="cv-tile" href="cv/en.html" data-magnetic data-cursor="open"><b>English</b><span class="mono" data-i18n="cv_view">view online · print-ready</span></a>
+        <a class="cv-tile" href="cv/fr.html" lang="fr" data-magnetic data-cursor="open"><b>Français</b><span class="mono">voir en ligne · prêt à imprimer</span></a>
+        <p class="cv-pdfs mono"><a href="cv/Bahaeddine_Amara_CV_EN.pdf" download data-i18n="cv_pdf_en">PDF (EN) ↓</a> <a href="cv/Bahaeddine_Amara_CV_FR.pdf" download lang="fr">PDF (FR) ↓</a></p>
+      </div>
+    </div>
+    <p class="avail" data-i18n="avail">Looking for a 6-month end-of-studies internship from early 2027 in data science, machine learning or AI engineering. Based in Tunis, mobile anywhere in Europe, with a preference for France.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-mq mq" data-speed="-0.6" aria-hidden="true"><div class="mq-track"><span>Bahaeddine Amara <i>✶</i>&nbsp;</span><span>Bahaeddine Amara <i>✶</i>&nbsp;</span><span>Bahaeddine Amara <i>✶</i>&nbsp;</span><span>Bahaeddine Amara <i>✶</i>&nbsp;</span></div></div>
+  <div class="foot-row mono">
+    <span data-i18n="foot_l">© 2026 Bahaeddine Amara · Plain HTML, CSS and JavaScript · No cookies, no tracking</span>
+    <a href="#top" class="foot-top" data-i18n="foot_r">Back to kick-off ↑</a>
+  </div>
+</footer>
+
+<div id="ev-pop" class="ev-pop" role="tooltip"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/fx.js"></script>
+<script src="assets/js/particles.js"></script>
+<script src="assets/js/claim.js"></script>
+<script src="assets/js/trainer.js"></script>
+<script src="assets/js/ledger.js"></script>
+<script src="assets/js/play.js"></script>
+</body>
+</html>

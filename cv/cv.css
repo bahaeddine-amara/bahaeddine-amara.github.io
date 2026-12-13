@@ -1,0 +1,76 @@
+/* CV · same layout as Bahaeddine's own CV template:
+   photo top-left, Raleway name and section titles in blue with a rule,
+   Lato body, two-column projects and certifications. One A4 page. */
+
+@page { size: A4; margin: 0; }
+
+:root { --blue: #0084d1; --text: #1a1a1a; --soft: rgba(0, 132, 209, .35); }
+
+* { box-sizing: border-box; }
+html { background: #e7eaee; }
+body { margin: 0; font-family: "Lato", "Segoe UI", Arial, sans-serif; color: var(--text); font-size: 10pt; line-height: 1.2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; }
+
+/* Screen-only toolbar */
+.toolbar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; align-items: center; max-width: 210mm; margin: 0 auto; padding: 12px 0; font: 600 13px/1 "Lato", Arial, sans-serif; }
+.toolbar a, .toolbar button { color: var(--text); background: #fff; border: 1px solid #c9d1d9; border-radius: 999px; padding: 8px 14px; text-decoration: none; cursor: pointer; font: inherit; }
+.toolbar a:hover, .toolbar button:hover { border-color: var(--blue); color: var(--blue); }
+.toolbar .spacer { flex: 1; }
+
+.sheet { width: 210mm; min-height: 297mm; margin: 0 auto 40px; background: #fff; padding: 9pt 10pt 8pt; box-shadow: 0 10px 40px rgba(20, 30, 40, .14); }
+
+/* Header */
+.head { display: grid; grid-template-columns: 64pt 1fr; column-gap: 9pt; align-items: start; padding-bottom: 5.5pt; border-bottom: .75pt solid var(--soft); }
+.photo { width: 64pt; height: 64pt; object-fit: cover; display: block; }
+.name { margin: 1pt 0 0; font-family: "Raleway", "Lato", Arial, sans-serif; font-weight: 600; font-size: 16.9pt; line-height: 1.15; }
+.title { margin: 0 0 3.5pt; }
+.contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2.5pt 10pt; font-size: 9pt; }
+.contact li { display: inline-flex; align-items: center; gap: 3.5pt; }
+.contact svg { width: 10.5pt; height: 10.5pt; color: var(--blue); flex: none; }
+.contact a { text-decoration: underline; text-underline-offset: 1.6pt; text-decoration-thickness: .5pt; }
+
+/* Sections */
+h2 { margin: 5pt 0 3.5pt; padding-bottom: .8pt; border-bottom: .75pt solid var(--blue); font-family: "Raleway", "Lato", Arial, sans-serif; font-weight: 600; font-size: 10.1pt; line-height: 1.18; color: var(--blue); }
+p { margin: 0; }
+strong { font-weight: 700; }
+
+.entry { margin-bottom: 5pt; }
+.entry:last-child { margin-bottom: 0; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+.row > :last-child { text-align: right; white-space: nowrap; }
+.co { font-weight: 700; }
+.it { font-style: italic; }
+.pts { margin: 2pt 0 0; padding-left: 12.5pt; }
+.pts li { margin: 0 0 1.8pt; padding-left: 4pt; }
+.pts li::marker { font-size: 9pt; }
+
+/* Projects and certifications: two columns, like the original */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7pt; row-gap: 4.5pt; }
+.proj h3 { margin: 0; font-size: 10pt; font-weight: 700; }
+.proj p { margin: 0; }
+.proj .role { font-style: italic; }
+
+/* Skills */
+.skills { margin: 0; }
+.skills dt { font-weight: 700; margin-top: 2.6pt; }
+.skills dt:first-child { margin-top: 0; }
+.skills dd { margin: 0; }
+
+.cert .row { align-items: start; }
+.cert b { font-weight: 700; }
+
+.langs { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 7pt; }
+.langs b { display: block; font-weight: 700; }
+
+@media print {
+  html { background: #fff; }
+  .toolbar { display: none; }
+  .sheet { width: auto; min-height: 0; margin: 0; box-shadow: none; }
+}
+@media screen and (max-width: 820px) {
+  .sheet { width: auto; min-height: 0; margin: 0 8px 24px; padding: 14px; }
+  .toolbar { padding: 10px 8px; flex-wrap: wrap; }
+  .grid2, .langs { grid-template-columns: 1fr; row-gap: 6pt; }
+  .head { grid-template-columns: 56pt 1fr; }
+  .photo { width: 56pt; height: 56pt; }
+}
