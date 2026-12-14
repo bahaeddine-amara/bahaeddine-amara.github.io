@@ -604,7 +604,7 @@ i.m.refuse { border: 2px solid var(--mut); color: var(--mut); }
 .ledger-empty { color: var(--mut); }
 
 /* ------------------------------------------------------------------ OFF THE CLOCK */
-.off { position: relative; height: calc(var(--vh) * 700); }
+.off { position: relative; height: calc(var(--vh) * 900); }
 .off-pin { position: sticky; top: 0; height: calc(var(--vh) * 100); height: calc(var(--vh) * 100); overflow: hidden; }
 .off-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
 .off-head { position: absolute; z-index: 2; top: calc(var(--nav-h) + 12px); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; align-items: center; }

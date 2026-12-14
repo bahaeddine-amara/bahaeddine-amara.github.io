@@ -2,7 +2,8 @@
    1. Hero: the portrait is rebuilt from dots (bigger dot = brighter pixel).
       The cursor pushes them, a click blows them apart, scrolling scatters them.
    2. Off the clock: the same dots morph through football, the number 7, a
-      dumbbell, a stopwatch, a running track and a chess knight. */
+      chequered flag, a straw hat, a dumbbell, a running track, a chess knight
+      and a stopwatch. */
 (function () {
   "use strict";
   var BA = window.BA, $ = BA.$, $$ = BA.$$, clamp = BA.clamp;
@@ -232,6 +233,22 @@
       stadium(c, G * .17, G * .37, G * .66, G * .26); c.stroke();
       c.lineWidth = G * .02; c.setLineDash([G * .045, G * .035]); stadium(c, G * .1, G * .31, G * .8, G * .38); c.stroke(); c.setLineDash([]);
       c.fillRect(G * .47, G * .23, G * .05, G * .16);
+    },
+    flag: function (c, G) {
+      var cols = 6, rows = 4, x0 = G * .16, y0 = G * .14, w = G * .76 / cols, h = G * .46 / rows, i, j;
+      function wave(k) { return Math.sin(k / cols * Math.PI * 1.5) * G * .05; }
+      rr(c, G * .1, G * .1, G * .045, G * .84, G * .015);
+      for (i = 0; i < cols; i++) for (j = 0; j < rows; j++) if ((i + j) % 2 === 0) c.fillRect(x0 + i * w, y0 + j * h + wave(i + .5), w + .6, h + .6);
+      c.lineWidth = G * .022; c.beginPath(); c.moveTo(x0, y0 + wave(0));
+      for (i = 1; i <= cols; i++) c.lineTo(x0 + i * w, y0 + wave(i));
+      for (i = cols; i >= 0; i--) c.lineTo(x0 + i * w, y0 + rows * h + wave(i));
+      c.closePath(); c.stroke();
+    },
+    hat: function (c, G) {
+      var cx = G / 2;
+      c.beginPath(); c.ellipse(cx, G * .64, G * .47, G * .1, 0, 0, TAU); c.fill();
+      c.beginPath(); c.ellipse(cx, G * .37, G * .21, G * .19, 0, Math.PI, TAU); c.lineTo(cx + G * .21, G * .6); c.lineTo(cx - G * .21, G * .6); c.closePath(); c.fill();
+      c.save(); c.globalCompositeOperation = "destination-out"; c.fillRect(cx - G * .23, G * .475, G * .46, G * .06); c.restore();
     },
     knight: function (c, G) {
       c.save(); c.translate(G * .06, G * .03); c.scale(G * .88 / 100, G * .94 / 100);

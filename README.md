@@ -12,7 +12,7 @@ A hand-built static site: plain HTML, CSS and JavaScript, no framework, no build
 - **At a glance:** the ten-second version for recruiters, with the CV download and contact links
 - **Case studies:** ClaimShield AI (multi-agent claims review) and Vigil’s Trainer agent (self-healing MLOps), each with a live demo
 - **Failure ledger:** 19 real failures across projects, filterable by project and kind
-- **Off the clock:** football, Ronaldo, gym, Hyrox, running and chess, as particle shapes; a mate-in-one puzzle
+- **Off the clock:** football, Ronaldo, Formula 1, One Piece, gym, running, chess and Hyrox, as particle shapes; a mate-in-one puzzle
 - **Scouting report:** soft skills on a radar chart, each with an example from a real project (self-assessed)
 - **CV:** one page, English and French, in the same layout as the original CVs, as printable HTML and as PDF
 
