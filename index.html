@@ -37,6 +37,10 @@
     if (!(c >= 0 && c <= 100)) c = rm ? 15 : 35;
     d.style.setProperty("--chaos", (c / 100).toFixed(2));
     d.setAttribute("data-chaos", Math.round(c));
+    /* Phones: freeze the screen height at load, so address bars and in-app toolbars
+       appearing or hiding while you scroll never resize (and shift) the page. */
+    var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fine && window.innerHeight > 200) d.style.setProperty("--vh", (window.innerHeight / 100) + "px");
     var seen = null; try { seen = sessionStorage.getItem("ba-loaded"); } catch (e) {}
     if (!seen && c >= 15) d.classList.add("loading");
   })();

@@ -72,7 +72,9 @@
   window.addEventListener("resize", debounce(function () {
     /* Phones fire resize when the URL bar hides; only width changes need a full relayout. */
     if (!BA.fine && window.innerWidth === lastW) { BA.vh = window.innerHeight; return; }
-    lastW = window.innerWidth; BA.layout();
+    lastW = window.innerWidth;
+    if (!BA.fine) doc.style.setProperty("--vh", (window.innerHeight / 100) + "px");
+    BA.layout();
   }, 140));
   if (window.ResizeObserver) {
     var lastH = 0;
