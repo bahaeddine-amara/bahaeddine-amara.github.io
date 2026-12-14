@@ -19,7 +19,7 @@
     return g;
   }
   function measureGroup(g) {
-    g.letters.forEach(function (L) { L.s.style.width = ""; L.s.style.fontVariationSettings = ""; L.s.style.transform = "none"; });
+    g.letters.forEach(function (L) { L.s.style.width = ""; L.s.style.fontVariationSettings = ""; L.s.style.transform = "none"; L.tr = L.wg = L.op = null; });
     g.letters.forEach(function (L) {
       var r = L.s.getBoundingClientRect();
       L.w = r.width; L.cx = r.left + r.width / 2; L.cy = r.top + r.height / 2 + window.scrollY; L.h = r.height;
@@ -60,7 +60,7 @@
         }
         L.p += (target - L.p) * .16;
         if (L.p < .002) L.p = 0;
-        var wght = Math.round(900 - 680 * L.p * k);
+        var wght = Math.round((900 - 680 * L.p * k) / 20) * 20;
         var sy = 1 + .38 * L.p * k;
         var tr = "", op = 1;
         if (g.hero) {
@@ -72,9 +72,10 @@
           var ex = scat * L.dx * BA.vw * 1.1, ey2 = -scat * (L.dy * .8 + .2) * BA.vh * .9, er = scat * L.r * 140;
           tr = "translate3d(" + ex.toFixed(1) + "px," + (ey + ey2).toFixed(1) + "px,0) rotate(" + (er + (1 - e) * 18 * (L.r)).toFixed(2) + "deg) ";
         }
-        L.s.style.transform = tr + "scaleY(" + sy.toFixed(3) + ")";
-        L.s.style.fontVariationSettings = '"wght" ' + wght;
-        if (g.hero) L.s.style.opacity = op;
+        var trS = tr + "scaleY(" + sy.toFixed(2) + ")";
+        if (trS !== L.tr) { L.tr = trS; L.s.style.transform = trS; }
+        if (wght !== L.wg) { L.wg = wght; L.s.style.fontVariationSettings = '"wght" ' + wght; }
+        if (g.hero && op !== L.op) { L.op = op; L.s.style.opacity = op; }
       });
     });
   });
@@ -130,7 +131,8 @@
       var sc = BA.ease.outBack(e);
       var par = -BA.y * (s.depth - 1) * .9;
       var rot = s.r * (.25 + 1.3 * BA.chaos) + s.spin + (1 - e) * 40;
-      s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + par).toFixed(1) + "px,0) rotate(" + rot.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+      var tf = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + par).toFixed(1) + "px,0) rotate(" + rot.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+      if (tf !== s.tf) { s.tf = tf; s.el.style.transform = tf; }
     });
   });
 
@@ -195,7 +197,7 @@
       if (m.x <= -m.w) m.x += m.w;
       if (m.x > 0) m.x -= m.w;
       m.track.style.transform = "translate3d(" + m.x.toFixed(1) + "px,0,0)";
-      m.el.style.setProperty("--skew", skew);
+      if (skew !== m.skew) { m.skew = skew; m.el.style.setProperty("--skew", skew); }
     });
   });
 

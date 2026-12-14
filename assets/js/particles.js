@@ -6,7 +6,8 @@
 (function () {
   "use strict";
   var BA = window.BA, $ = BA.$, $$ = BA.$$, clamp = BA.clamp;
-  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  /* Dots are soft anyway: capping the canvas resolution saves most of the per-frame cost on high-DPI screens. */
+  var DPR = Math.min(1.25, window.devicePixelRatio || 1);
   var TAU = Math.PI * 2;
 
   function Swarm(canvas) { this.cv = canvas; this.ctx = canvas.getContext("2d"); this.n = 0; this.w = 1; this.h = 1; this.mx = -9999; this.my = -9999; }
@@ -50,6 +51,7 @@
   Swarm.prototype.step = function (o) {
     var n = this.n, x = this.x, y = this.y, vx = this.vx, vy = this.vy, tx = this.tx, ty = this.ty, s = this.s, ts = this.ts, heat = this.heat, rx = this.rx, ry = this.ry, ph = this.ph;
     var mx = this.mx, my = this.my, R = o.R, R2 = R * R, F = o.F, k = o.k, damp = o.damp, sp = o.spread, lift = o.lift, jit = o.jit, t1 = o.t * .0016, t2 = o.t * .0013;
+    var mv = 0, mh = 0;
     for (var i = 0; i < n; i++) {
       var gx = tx[i] + rx[i] * sp, gy = ty[i] + ry[i] * sp - lift;
       if (jit) { gx += Math.sin(t1 + ph[i]) * jit; gy += Math.cos(t2 + ph[i] * 1.3) * jit; }
@@ -60,22 +62,35 @@
       x[i] += vx[i]; y[i] += vy[i];
       s[i] += (ts[i] - s[i]) * .12;
       heat[i] *= .955;
+      var v2 = vx[i] * vx[i] + vy[i] * vy[i];
+      if (v2 > mv) mv = v2;
+      if (heat[i] > mh) mh = heat[i];
     }
+    this.mv = Math.sqrt(mv); this.mh = mh;
   };
+  /* Still moving enough that another frame would look different? */
+  Swarm.prototype.busy = function () { return this.mv > .06 || this.mh > .25; };
+  /* One path per colour: cheapest way to fill thousands of round dots, with or without a GPU. */
   Swarm.prototype.draw = function (col, hot, alpha) {
-    var c = this.ctx, n = this.n, x = this.x, y = this.y, s = this.s, heat = this.heat, i, r;
+    var c = this.ctx, n = this.n, x = this.x, y = this.y, s = this.s, heat = this.heat, i, r, hasHot = false;
     c.globalAlpha = alpha;
     c.fillStyle = col; c.beginPath();
-    for (i = 0; i < n; i++) { r = s[i]; if (r < .3 || heat[i] > .3) continue; c.moveTo(x[i] + r, y[i]); c.arc(x[i], y[i], r, 0, TAU); }
+    for (i = 0; i < n; i++) {
+      if (heat[i] > .3) { hasHot = true; continue; }
+      r = s[i]; if (r < .3) continue;
+      c.moveTo(x[i] + r, y[i]); c.arc(x[i], y[i], r, 0, TAU);
+    }
     c.fill();
-    c.fillStyle = hot; c.beginPath();
-    for (i = 0; i < n; i++) { if (heat[i] <= .3) continue; r = Math.max(s[i], 1.2) * (1 + heat[i] * .35); c.moveTo(x[i] + r, y[i]); c.arc(x[i], y[i], r, 0, TAU); }
-    c.fill();
+    if (hasHot) {
+      c.fillStyle = hot; c.beginPath();
+      for (i = 0; i < n; i++) { if (heat[i] <= .3) continue; r = Math.max(s[i], 1.2) * (1 + heat[i] * .35); c.moveTo(x[i] + r, y[i]); c.arc(x[i], y[i], r, 0, TAU); }
+      c.fill();
+    }
     c.globalAlpha = 1;
   };
 
   /* Physics runs per frame; slow frames get extra steps so motion looks the same at 30 fps. */
-  function substeps() { return clamp(Math.round(BA.dt / 16.7), 1, 3); }
+  function substeps() { return clamp(Math.round(BA.dt / 16.7), 1, 2); }
 
   function sample(drawFn, G) {
     var c = document.createElement("canvas"); c.width = c.height = G;
@@ -91,7 +106,7 @@
     hs.resize(); heroH = heroEl.offsetHeight;
     var mobile = hs.w < 700;
     var S = mobile ? Math.min(hs.w * 1.04, hs.h * .58) : Math.min(hs.h * .78, hs.w * .5);
-    var G = Math.round(clamp(S / (mobile ? 5.6 : 7.4), 60, 118));
+    var G = Math.round(clamp(S / (mobile ? 6 : 8.2), 56, 104));
     box = { x: mobile ? (hs.w - S) / 2 : hs.w * .63 - S / 2, y: hs.h - S * .97, s: S };
     var cell = S / G, d = sample(function (c, g) { c.drawImage(img, 0, 0, g, g); }, G), pts = [];
     for (var j = 0; j < G; j++) for (var i = 0; i < G; i++) {
@@ -109,8 +124,12 @@
     var sc = sil.getContext("2d");
     sc.drawImage(img, 0, 0, sil.width, sil.height);
     sc.globalCompositeOperation = "source-in"; sc.fillStyle = "#1a1c20"; sc.fillRect(0, 0, sil.width, sil.height);
-    ready = true;
+    ready = true; wakeHero(60);
   }
+  /* The hero only redraws while something moves: intro, pointer, click, scroll. Idle costs nothing. */
+  var heroWake = 0, lastHP = -1;
+  function wakeHero(f) { heroWake = Math.max(heroWake, f || 40); }
+  document.addEventListener("chaoschange", function () { wakeHero(); offWake = Math.max(offWake, 40); });
   img.onload = function () { heroLayout(); };
   img.src = "assets/img/me.webp";
   BA.onLayout(heroLayout);
@@ -119,13 +138,15 @@
   function heroPointer(e) {
     var r = hcv.getBoundingClientRect();
     hs.mx = e.clientX - r.left; hs.my = e.clientY - r.top;
+    wakeHero();
   }
   heroEl.addEventListener("pointermove", heroPointer, { passive: true });
-  heroEl.addEventListener("pointerleave", function () { hs.mx = hs.my = -9999; });
+  heroEl.addEventListener("pointerleave", function () { hs.mx = hs.my = -9999; wakeHero(); });
   heroEl.addEventListener("pointerdown", function (e) {
     if (e.target.closest("a, button, .stk")) return;
     heroPointer(e);
     hs.blast(hs.mx, hs.my, 220 + 200 * BA.chaos, 14 + 30 * BA.chaos);
+    wakeHero(90);
     if (e.pointerType !== "mouse") setTimeout(function () { hs.mx = hs.my = -9999; }, 500);
   });
 
@@ -134,8 +155,13 @@
     var since = BA.introAt === null ? -1 : t - BA.introAt;
     var k = since < 0 ? 0 : .01 + .05 * clamp(since / 1500, 0, 1);
     var p = clamp(BA.y / (heroH * .9), 0, 1), ch = BA.chaos;
-    var o = { k: k, damp: .82, R: 60 + 100 * ch, F: 1.5 + 7 * ch, spread: p * p * (260 + 900 * ch), lift: p * 260, jit: ch * 1.3, t: t };
+    if (p !== lastHP) { lastHP = p; wakeHero(30); }
+    if (since < 3200) wakeHero(2);
+    if (heroWake <= 0) return;
+    heroWake--;
+    var o = { k: k, damp: .82, R: 60 + 100 * ch, F: 1.5 + 7 * ch, spread: p * p * (260 + 900 * ch), lift: p * 260, jit: ch * .9, t: t };
     for (var n = substeps(); n > 0; n--) hs.step(o);
+    if (hs.busy()) wakeHero(12);
     var c = hs.ctx;
     c.clearRect(0, 0, hs.w, hs.h);
     if (since > 0) {
@@ -218,7 +244,7 @@
     return pts;
   }
 
-  var off = $("#off"), ocv = $("#off-cv"), os = new Swarm(ocv), steps = $$(".off-step"), shapes = [], cur = -1, offOn = false;
+  var off = $("#off"), ocv = $("#off-cv"), os = new Swarm(ocv), steps = $$(".off-step"), shapes = [], cur = -1, offOn = false, offWake = 0, lastOP = -1;
   var nEl = $("#off-n"), barEl = $("#off-bar");
   BA._swarms = { hero: hs, off: os };
   var INK = { violet: ["#f1ede4", "#d9b25e"], ink: ["#d9b25e", "#d3df8f"], volt: ["#1a1c20", "#d4673f"], gold: ["#1a1c20", "#f1ede4"], red: ["#1a1c20", "#f1ede4"], paper: ["#1a1c20", "#d4673f"] };
@@ -233,12 +259,13 @@
     var N = Math.max.apply(null, shapes.map(function (s) { return s.length; }));
     if (os.n !== N) os.alloc(N);
     if (cur >= 0) os.target(shapes[cur], false);
+    offWake = Math.max(offWake, 90);
   }
   BA.onLayout(offLayout);
   BA.inView(off, function (v) { offOn = v; });
-  off.addEventListener("pointermove", function (e) { var r = ocv.getBoundingClientRect(); os.mx = e.clientX - r.left; os.my = e.clientY - r.top; }, { passive: true });
-  off.addEventListener("pointerleave", function () { os.mx = os.my = -9999; });
-  off.addEventListener("pointerdown", function (e) { var r = ocv.getBoundingClientRect(); os.blast(e.clientX - r.left, e.clientY - r.top, 200 + 200 * BA.chaos, 12 + 26 * BA.chaos); });
+  off.addEventListener("pointermove", function (e) { var r = ocv.getBoundingClientRect(); os.mx = e.clientX - r.left; os.my = e.clientY - r.top; offWake = Math.max(offWake, 40); }, { passive: true });
+  off.addEventListener("pointerleave", function () { os.mx = os.my = -9999; offWake = Math.max(offWake, 40); });
+  off.addEventListener("pointerdown", function (e) { var r = ocv.getBoundingClientRect(); os.blast(e.clientX - r.left, e.clientY - r.top, 200 + 200 * BA.chaos, 12 + 26 * BA.chaos); offWake = Math.max(offWake, 90); });
 
   function setStep(i) {
     var first = cur < 0;
@@ -247,6 +274,7 @@
     if (!shapes[i]) return;
     os.target(shapes[i], true);
     if (!first) os.kick(3 + 14 * BA.chaos);
+    offWake = Math.max(offWake, 90);
     nEl.textContent = String(i + 1).padStart(2, "0");
   }
   BA.onFrame(function (t) {
@@ -255,12 +283,15 @@
     if (i !== cur) setStep(i);
     var scene = steps[i].getAttribute("data-scene");
     if (BA.current === off) BA.setScene(scene);
+    if (p !== lastOP) { lastOP = p; barEl.style.transform = "scaleX(" + p.toFixed(3) + ")"; }
+    if (offWake <= 0) return;
+    offWake--;
     var ch = BA.chaos;
     var o = { k: .05, damp: .8, R: 70 + 90 * ch, F: 1.5 + 6 * ch, spread: 0, lift: 0, jit: .5 + ch * 1.8, t: t };
     for (var n = substeps(); n > 0; n--) os.step(o);
+    if (os.busy()) offWake = Math.max(offWake, 12);
     os.ctx.clearRect(0, 0, os.w, os.h);
     var col = INK[scene] || INK.ink;
     os.draw(col[0], col[1], 1);
-    barEl.style.transform = "scaleX(" + p.toFixed(3) + ")";
   });
 })();
