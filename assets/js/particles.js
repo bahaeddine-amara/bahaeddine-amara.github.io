@@ -140,15 +140,17 @@
     hs.mx = e.clientX - r.left; hs.my = e.clientY - r.top;
     wakeHero();
   }
-  heroEl.addEventListener("pointermove", heroPointer, { passive: true });
+  heroEl.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") heroPointer(e); }, { passive: true });
   heroEl.addEventListener("pointerleave", function () { hs.mx = hs.my = -9999; wakeHero(); });
-  heroEl.addEventListener("pointerdown", function (e) {
+  function heroBlast(e) {
     if (e.target.closest("a, button, .stk")) return;
     heroPointer(e);
     hs.blast(hs.mx, hs.my, 220 + 200 * BA.chaos, 14 + 30 * BA.chaos);
     wakeHero(90);
     if (e.pointerType !== "mouse") setTimeout(function () { hs.mx = hs.my = -9999; }, 500);
-  });
+  }
+  heroEl.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") heroBlast(e); });
+  heroEl.addEventListener("click", function (e) { if (!BA.fine) heroBlast(e); });
 
   BA.onFrame(function (t) {
     if (!ready || !heroOn) return;
@@ -263,9 +265,11 @@
   }
   BA.onLayout(offLayout);
   BA.inView(off, function (v) { offOn = v; });
-  off.addEventListener("pointermove", function (e) { var r = ocv.getBoundingClientRect(); os.mx = e.clientX - r.left; os.my = e.clientY - r.top; offWake = Math.max(offWake, 40); }, { passive: true });
+  off.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = ocv.getBoundingClientRect(); os.mx = e.clientX - r.left; os.my = e.clientY - r.top; offWake = Math.max(offWake, 40); }, { passive: true });
   off.addEventListener("pointerleave", function () { os.mx = os.my = -9999; offWake = Math.max(offWake, 40); });
-  off.addEventListener("pointerdown", function (e) { var r = ocv.getBoundingClientRect(); os.blast(e.clientX - r.left, e.clientY - r.top, 200 + 200 * BA.chaos, 12 + 26 * BA.chaos); offWake = Math.max(offWake, 90); });
+  function offBlast(e) { var r = ocv.getBoundingClientRect(); os.blast(e.clientX - r.left, e.clientY - r.top, 200 + 200 * BA.chaos, 12 + 26 * BA.chaos); offWake = Math.max(offWake, 90); }
+  off.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") offBlast(e); });
+  off.addEventListener("click", function (e) { if (!BA.fine && !e.target.closest("a, button")) offBlast(e); });
 
   function setStep(i) {
     var first = cur < 0;

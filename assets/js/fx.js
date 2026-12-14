@@ -95,6 +95,10 @@
   BA.onLayout(measureStickers);
   stks.forEach(function (s) {
     s.el.addEventListener("pointerdown", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") {
+        s.vs += (BA.rand() > .5 ? 1 : -1) * (7 + 12 * BA.chaos); s.vy -= 3 + 5 * BA.chaos;
+        return;
+      }
       e.preventDefault();
       s.el.setPointerCapture(e.pointerId);
       s.drag = { px: e.clientX, py: e.clientY, x: s.x, y: s.y, lx: e.clientX, ly: e.clientY, lt: performance.now() };
@@ -189,7 +193,7 @@
   BA.onFrame(function (t, dt) {
     var boost = 1 + Math.min(7, Math.abs(BA.vel) * .09 * (.4 + BA.chaos));
     var dir = BA.vel < -.4 ? -1 : 1;
-    var skew = clamp(-BA.vel * .35 * BA.chaos, -16, 16).toFixed(2) + "deg";
+    var skew = BA.fine ? clamp(-BA.vel * .35 * BA.chaos, -16, 16).toFixed(2) + "deg" : "0deg";
     mqs.forEach(function (m) {
       if (!m.on || m.w < 2) return;
       var v = (.35 + 1.25 * BA.chaos) * m.speed * boost * (dt / 16) * (m.follow ? dir : 1);
@@ -219,7 +223,7 @@
       o.busy = true;
       var n = 6 + i * 3 + Math.round(BA.chaos * 6), k = 0;
       (function step() {
-        o.c.classList.remove("flip"); void o.c.offsetWidth; o.c.classList.add("flip");
+        if (o.c.animate) o.c.animate([{ transform: "rotateX(0deg)" }, { transform: "rotateX(-80deg)" }, { transform: "rotateX(0deg)" }], { duration: 100 });
         if (k++ >= n) { o.c.textContent = o.ch; o.busy = false; return; }
         o.c.textContent = FLAP[(Math.random() * FLAP.length) | 0];
         setTimeout(step, 55);
@@ -236,18 +240,19 @@
       work.style.height = "";
       dist = Math.max(0, wtrack.scrollWidth - window.innerWidth);
       work.style.height = (dist + window.innerHeight) + "px";
-    } else { work.style.height = ""; wtrack.style.transform = ""; }
+    } else { work.style.height = ""; wtrack.style.transform = ""; wbarSync(); }
     BA.cache(work);
   });
-  var lastP = -1, lastV = 0;
+  function wbarSync() { var m = wrapEl.scrollWidth - wrapEl.clientWidth; wbar.style.transform = "scaleX(" + (m > 0 ? wrapEl.scrollLeft / m : 0).toFixed(3) + ")"; }
+  wrapEl.addEventListener("scroll", function () { if (!desk) wbarSync(); }, { passive: true });
+  var lastP = -1, lastTilt = "";
   BA.onFrame(function () {
-    if (!desk) { var m = wrapEl.scrollWidth - wrapEl.clientWidth; wbar.style.transform = "scaleX(" + (m > 0 ? wrapEl.scrollLeft / m : 0).toFixed(3) + ")"; }
     if (BA.y + BA.vh < work._top || BA.y > work._top + work._h) return;
     var p = desk ? BA.pin(work) : 0;
     if (desk && p !== lastP) { wtrack.style.transform = "translate3d(" + (-p * dist).toFixed(1) + "px,0,0)"; wbar.style.transform = "scaleX(" + p.toFixed(3) + ")"; lastP = p; }
-    var v = clamp(BA.vel, -40, 40);
-    if (Math.abs(v - lastV) > .05 || v === 0) {
-      lastV = v;
+    var v = desk && BA.fine ? Math.round(clamp(BA.vel, -40, 40) * 4) / 4 : 0, key = v + "|" + BA.chaos;
+    if (key !== lastTilt) {
+      lastTilt = key;
       cards.forEach(function (c, i) { c.style.transform = "rotate(" + ((ROT[i] || 0) * BA.chaos + v * .06 * BA.chaos).toFixed(2) + "deg)"; });
     }
   });

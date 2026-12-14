@@ -221,7 +221,7 @@
       pills.forEach(function (p) { p.style.transform = ""; });
       var sizes = pills.map(function (p) { return [p.offsetWidth, p.offsetHeight]; });
       W = bag.clientWidth; H = bag.clientHeight;
-      engine = M.Engine.create({ gravity: { y: 1.1 } });
+      engine = M.Engine.create({ gravity: { y: 1.1 }, enableSleeping: true });
       var T = 200;
       walls = [
         M.Bodies.rectangle(W / 2, H + T / 2, W + 2 * T, T, { isStatic: true }),
@@ -251,11 +251,17 @@
     }
     BA.onFrame(function (t, dt) {
       if (!running || !bagOn || !engine) return;
+      /* Once every pill has settled, the engine rests too, until a tap, drag or shake wakes one. */
+      var awake = !!grab;
+      for (var j = 0; !awake && j < bodies.length; j++) if (!bodies[j].added || !bodies[j].isSleeping) awake = true;
+      if (!awake) return;
       M.Engine.update(engine, Math.min(dt, 32));
       for (var i = 0; i < bodies.length; i++) {
         var b = bodies[i];
         if (!b.added) continue;
-        b.el.style.transform = "translate(" + (b.position.x - b.w / 2).toFixed(1) + "px," + (b.position.y - b.h / 2).toFixed(1) + "px) rotate(" + b.angle.toFixed(3) + "rad)";
+        if (b.isSleeping) continue;
+        var tf = "translate(" + (Math.round((b.position.x - b.w / 2) * 2) / 2) + "px," + (Math.round((b.position.y - b.h / 2) * 2) / 2) + "px) rotate(" + b.angle.toFixed(3) + "rad)";
+        if (tf !== b.tf) { b.tf = tf; b.el.style.transform = tf; }
       }
     });
     BA.inView(bag, function (v, en) {
@@ -269,9 +275,17 @@
       if (!running) return;
       var p = e.target.closest(".pill"); if (!p) return;
       var b = bodies.filter(function (x) { return x.el === p; })[0]; if (!b) return;
+      if (e.pointerType && e.pointerType !== "mouse") {
+        /* On a phone a touch flicks the pill instead of grabbing it, so the page keeps scrolling. */
+        M.Sleeping.set(b, false);
+        M.Body.setVelocity(b, { x: (Math.random() - .5) * (6 + 10 * BA.chaos), y: -(7 + 9 * BA.chaos) });
+        M.Body.setAngularVelocity(b, (Math.random() - .5) * (.2 + .4 * BA.chaos));
+        return;
+      }
       e.preventDefault();
       var r = bag.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       var dx = x - b.position.x, dy = y - b.position.y, ca = Math.cos(-b.angle), sa = Math.sin(-b.angle);
+      M.Sleeping.set(b, false);
       grab = M.Constraint.create({ pointA: { x: x, y: y }, bodyB: b, pointB: { x: dx * ca - dy * sa, y: dx * sa + dy * ca }, stiffness: .2, damping: .1, length: 0 });
       M.Composite.add(engine.world, grab);
       p.classList.add("grab");
@@ -279,6 +293,7 @@
     });
     bag.addEventListener("pointermove", function (e) {
       if (!grab) return;
+      M.Sleeping.set(grab.bodyB, false);
       var r = bag.getBoundingClientRect();
       grab.pointA = { x: clamp(e.clientX - r.left, 0, W), y: clamp(e.clientY - r.top, -H, H) };
     });
@@ -289,6 +304,7 @@
       if (tidy) { setTidy(false); return; }
       if (!running) { loadMatter(drop); return; }
       bodies.forEach(function (b) {
+        M.Sleeping.set(b, false);
         M.Body.setVelocity(b, { x: (Math.random() - .5) * (8 + 18 * BA.chaos), y: -(6 + Math.random() * (10 + 16 * BA.chaos)) });
         M.Body.setAngularVelocity(b, (Math.random() - .5) * (.2 + .5 * BA.chaos));
       });

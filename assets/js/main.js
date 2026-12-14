@@ -30,6 +30,8 @@
     }
   };
 
+  doc.classList.toggle("touch", !BA.fine);
+
   /* ------------------------------------------------------------ one frame loop for everything */
   var frames = [];
   BA.onFrame = function (fn) { frames.push(fn); };
@@ -56,9 +58,12 @@
   BA.pin = function (el) {
     var top = el._top, h = el._h;
     if (top === undefined) return 0;
-    return clamp((BA.y - top) / Math.max(1, h - BA.vh), 0, 1);
+    return clamp((BA.y - top) / Math.max(1, h - (el._ph || BA.vh)), 0, 1);
   };
-  BA.cache = function (el) { el._top = BA.pageTop(el); el._h = el.offsetHeight; };
+  BA.cache = function (el) {
+    var pc = el.querySelector(".pin, .work-pin, .off-pin");
+    el._top = BA.pageTop(el); el._h = el.offsetHeight; el._ph = pc ? pc.offsetHeight : window.innerHeight;
+  };
   BA.layout = function () {
     BA.vw = window.innerWidth; BA.vh = window.innerHeight;
     layoutFns.forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } });
@@ -284,6 +289,11 @@
     if (!("IntersectionObserver" in window)) { fn(true); return; }
     new IntersectionObserver(function (entries) { entries.forEach(function (en) { fn(en.isIntersecting, en); }); }, opts || { rootMargin: "100px 0px" }).observe(el);
   };
+  /* Looping CSS animations pause off screen, so the page is not repainting things nobody sees. */
+  $$(".card-art, .hero-top, .var-title, .var-check, .scroll-cue").forEach(function (el) {
+    el.setAttribute("data-live", "");
+    BA.inView(el, function (v) { el.classList.toggle("live", v); }, { rootMargin: "60px 0px" });
+  });
 
   /* ------------------------------------------------------------ evidence chips */
   var pop = $("#ev-pop"), pinned = null;

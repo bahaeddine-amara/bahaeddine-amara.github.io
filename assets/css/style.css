@@ -181,8 +181,9 @@ main, footer { overflow-x: clip; }
   display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--mut);
 }
 .status { display: inline-flex; align-items: center; gap: 9px; border: 1.5px solid var(--line-2); border-radius: 999px; padding: 6px 13px; color: var(--fg); }
-.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 0 0 rgba(211, 223, 143, .7); animation: pulse 1.8s infinite; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(211, 223, 143, 0); } 100% { box-shadow: 0 0 0 0 rgba(211, 223, 143, 0); } }
+.status i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--volt); }
+.status i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(211, 223, 143, .7); animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(3.4); opacity: 0; } }
 .hero-name {
   /* No z-index here: each line sits on its own layer around the portrait canvas (z 2). */
   position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--nav-h) + 6.5vh);
@@ -193,7 +194,7 @@ main, footer { overflow-x: clip; }
 .hn { display: block; white-space: nowrap; position: relative; }
 .hn-1 { z-index: 3; }
 .hn-2 { align-self: flex-end; z-index: 1; color: transparent; -webkit-text-stroke: max(2px, .012em) var(--paper); }
-.ch { display: inline-block; text-align: center; will-change: transform; transform-origin: 50% 80%; }
+.ch { display: inline-block; text-align: center; transform-origin: 50% 80%; }
 .hero .ch { opacity: 0; }
 html.no-js .hero .ch, .hero.static .ch { opacity: 1; }
 .hero-bot { position: absolute; z-index: 6; left: var(--pad); bottom: 150px; width: min(440px, 40vw); }
@@ -292,7 +293,7 @@ html.no-js .hero .ch, .hero.static .ch { opacity: 1; }
   font-size: clamp(46px, 8.2vw, 150px); line-height: .88; letter-spacing: -.005em;
 }
 .mf-text em { text-transform: none; letter-spacing: -.02em; font-size: 1.04em; }
-.w { display: inline-block; will-change: transform; }
+.w { display: inline-block; }
 .bound { position: relative; display: inline-block; padding: 0 .14em; margin: 0 .06em; transition: background-color .4s, color .4s; }
 .bound::before, .bound::after {
   content: ""; position: absolute; top: .02em; bottom: .02em; width: .2em; border: .1em solid var(--ink); opacity: 0;
@@ -335,8 +336,6 @@ html.no-js .hero .ch, .hero.static .ch { opacity: 1; }
   background: #222; color: var(--paper); border-radius: 8px; box-shadow: inset 0 -.06em 0 rgba(0, 0, 0, .35);
 }
 .fc::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--ink); }
-.fc.flip { animation: flip .1s linear; }
-@keyframes flip { 50% { transform: rotateX(-80deg); } }
 .board-hot .fc { background: var(--volt); color: var(--ink); }
 .b-lbl { margin: 0; font-size: 15.5px; line-height: 1.4; color: var(--mut); }
 
@@ -382,9 +381,9 @@ html.no-js .hero .ch, .hero.static .ch { opacity: 1; }
 .art-claim span { position: absolute; left: 156px; top: 86px; font: 700 12px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; border: 3px solid currentColor; padding: 5px 9px; transform: rotate(calc(-8deg * var(--chaos))); }
 .art-vigil .av-lane { height: 24px; margin-top: 8px; background: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 13px); opacity: .85; position: relative; overflow: hidden; }
 .art-vigil .l2 { opacity: .4; }
-.art-vigil .av-lane::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; background: var(--red); opacity: .45; animation: scan calc(5s - 3s * var(--chaos)) linear infinite; }
+.art-vigil .av-lane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(100% - 60px), var(--red) calc(100% - 60px)); opacity: .45; animation: scan calc(5s - 3s * var(--chaos)) linear infinite; }
 .art-vigil b { display: inline-block; margin-top: 18px; font: 700 18px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; border: 3px solid currentColor; padding: 6px 12px; transform: rotate(calc(-6deg * var(--chaos))); }
-@keyframes scan { from { left: -60px; } to { left: 100%; } }
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(60px); } }
 .art-fx svg { width: 100%; height: 110px; }
 .art-fx rect { fill: rgba(241, 237, 228, .12); }
 .art-fx polyline { fill: none; stroke: var(--gold); stroke-width: 3; stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 3.2s var(--out) infinite alternate; vector-effect: non-scaling-stroke; }
@@ -588,6 +587,15 @@ i.m.refuse { border: 2px solid var(--mut); color: var(--mut); }
 .ledger .cause { color: var(--mut); }
 .ledger .fix::before { content: "→ "; color: var(--volt); font-weight: 700; }
 .ledger li.enter { animation: rowin .5s var(--out) both; }
+/* Looping animations only run while on screen (main.js adds .live). */
+[data-live]:not(.live), [data-live]:not(.live) *, [data-live]:not(.live) *::before, [data-live]:not(.live) *::after { animation-play-state: paused !important; }
+
+/* Touch screens: stickers and kit pills react to a tap and never block scrolling; colour changes are quicker. */
+.touch .stk { touch-action: manipulation; cursor: pointer; }
+.touch .bag.physics .pill { touch-action: manipulation; cursor: pointer; }
+.touch [data-magnetic] { will-change: auto; }
+.touch body, .touch .nav { transition-duration: .3s; }
+
 @keyframes rowin { from { opacity: 0; transform: translateX(calc(-30px - 30px * var(--chaos))) skewX(calc(-10deg * var(--chaos))); } }
 .ledger-more { margin: 18px 0 0; }
 .ledger-empty { color: var(--mut); }
